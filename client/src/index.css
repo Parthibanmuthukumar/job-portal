@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@tailwind base;  
+@tailwind components;  
+@tailwind utilities;
+
+:root {
+    --tech-black: #0f172a;      /* Deep Slate for "Tech" */
+    --rozgaar-blue: #0056b3;    /* LinkedIn Blue for "Rozgaar" */
+    --rozgaar-light: #e0f2fe;
+}
+
+* {
+    font-family: "Outfit", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    body {
+        @apply bg-white text-slate-900 overflow-x-hidden;
+    }
+
+    /* Professional Selection Color */
+    ::selection {
+        background-color: var(--rozgaar-blue);
+        color: white;
+    }
+}
+
+/* Custom Slim Scrollbar for techRozgaar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--rozgaar-blue);
+}
+
+/* Branded Utility Classes */
+.text-rozgaar {
+    color: var(--rozgaar-blue);
+}
+
+.bg-rozgaar {
+    background-color: var(--rozgaar-blue);
+}
+
+/* 
+   Rich Text Styling (Quill Output)
+   Refined for techRozgaar Job Descriptions
+*/
+.rich-text { 
+    font-size: 16px; 
+    line-height: 1.8;
+    color: #475569; /* Slate 600 */
+}
+
+.rich-text p { 
+    margin-bottom: 20px; 
+}
+
+.rich-text h1, .rich-text h2, .rich-text h3 { 
+    color: var(--tech-black);
+    font-weight: 800;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+}
+
+.rich-text h1 { font-size: 2.25rem; }
+.rich-text h2 { font-size: 1.5rem; }
+.rich-text h3 { font-size: 1.25rem; }
+
+.rich-text strong { 
+    font-weight: 700;
+    color: var(--tech-black);
+}
+
+.rich-text ul { 
+    margin-left: 1.5rem; 
+    list-style-type: none;
+    margin-bottom: 20px;
+}
+
+.rich-text ul li { 
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 8px;
+}
+
+/* Custom blue bullet points */
+.rich-text ul li::before {
+    content: "•";
+    color: var(--rozgaar-blue);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.rich-text ol { 
+    margin-left: 1.5rem; 
+    list-style-type: decimal;
+    margin-bottom: 20px;
+}
+
+.rich-text ol li {
+    padding-left: 0.5rem;
+    margin-bottom: 8px;
+}
+
+.rich-text a {
+    color: var(--rozgaar-blue);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 5s ease infinite;
+}
+
+/* Glassmorphism Utility */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
