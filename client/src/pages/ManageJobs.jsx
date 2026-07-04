@@ -14,7 +14,7 @@ const ManageJobs = () => {
   const [isLoading, setIsLoading] = useState(true);
   const { backendUrl, companyToken } = useContext(AppContext);
 
-  const brandBlue = "#0056b3";
+  const goldColor = "#d4af37";
 
   // Function to fetch company Job Applications
   const fetchCompanyJobs = async () => {
@@ -30,7 +30,7 @@ const ManageJobs = () => {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error("Failed to sync with TechRozgaar servers.");
+      toast.error("Failed to sync with LEO Careers servers.");
     } finally {
       setIsLoading(false);
     }
@@ -71,21 +71,21 @@ const ManageJobs = () => {
     >
       {/* Console Header */}
       <div className="mb-10">
-        <h1 className="text-3xl font-black tracking-tighter text-gray-900">
-          Job Management <span className="text-gray-900">Console</span>
+        <h1 className="text-3xl font-black tracking-tighter text-white">
+          Job Management <span className="text-[#d4af37]">Console</span>
         </h1>
-        <p className="text-gray-500 font-medium mt-1">
-          Overview of your active and historical postings on <span className="text-[#0056b3]">TechRozgaar</span>.
+        <p className="text-gray-400 font-medium mt-1">
+          Overview of your active and historical postings on <span className="text-[#d4af37]">LEO Careers</span>.
         </p>
       </div>
 
       {jobs.length === 0 ? (
-        <div className="flex flex-col items-center justify-center h-[50vh] bg-gray-50 rounded-[2.5rem] border-2 border-dashed border-gray-200">
-          <FiLayers size={48} className="text-gray-300 mb-4" />
+        <div className="flex flex-col items-center justify-center h-[50vh] bg-white/5 rounded-[2.5rem] border-2 border-dashed border-white/10">
+          <FiLayers size={48} className="text-gray-600 mb-4" />
           <p className="text-xl font-bold text-gray-400">No postings found in your console.</p>
           <button
             onClick={() => navigate("/dashboard/add-job")}
-            className="mt-6 px-6 py-3 bg-[#0056b3] text-white rounded-xl font-bold flex items-center gap-2"
+            className="mt-6 px-6 py-3 bg-[#d4af37] hover:bg-[#c29d2b] text-black rounded-xl font-bold flex items-center gap-2 transition-all active:scale-95"
           >
             <FiPlus /> Post Your First Job
           </button>
@@ -95,30 +95,30 @@ const ManageJobs = () => {
           {/* Dashboard Stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {[
-              { label: "Total Postings", value: jobs.length, icon: FiLayers, color: "text-[#0056b3] border-blue-500" },
-              { label: "Active Roles", value: jobs.filter(j => j.visible).length, icon: FiBriefcase, color: "text-emerald-600 border-emerald-500" },
-              { label: "Total Talent Pool", value: jobs.reduce((sum, j) => sum + j.applicants, 0), icon: FiUsers, color: "text-purple-600 border-purple-500" }
+              { label: "Total Postings", value: jobs.length, icon: FiLayers, color: "text-[#d4af37] border-[#d4af37]" },
+              { label: "Active Roles", value: jobs.filter(j => j.visible).length, icon: FiBriefcase, color: "text-emerald-500 border-emerald-500" },
+              { label: "Total Talent Pool", value: jobs.reduce((sum, j) => sum + j.applicants, 0), icon: FiUsers, color: "text-purple-400 border-purple-450" }
             ].map((stat, idx) => (
               <motion.div
                 key={idx}
                 whileHover={{ y: -5 }}
-                className={`bg-white p-6 rounded-3xl shadow-sm border-l-4 ${stat.color} shadow-gray-100 flex items-center justify-between`}
+                className={`bg-[#0a0a0c] p-6 rounded-3xl border-l-4 ${stat.color} border-t border-r border-b border-white/5 flex items-center justify-between shadow-2xl relative overflow-hidden group`}
               >
                 <div>
-                  <p className="text-xs font-black text-gray-400 uppercase tracking-widest">{stat.label}</p>
+                  <p className="text-xs font-black text-gray-500 uppercase tracking-widest">{stat.label}</p>
                   <p className={`text-3xl font-black mt-1 ${stat.color.split(' ')[0]}`}>{stat.value}</p>
                 </div>
-                <stat.icon size={24} className="opacity-20" />
+                <stat.icon size={24} className="text-white/20 group-hover:text-white/40 transition-colors" />
               </motion.div>
             ))}
           </div>
 
           {/* Jobs Table */}
-          <div className="bg-white rounded-[2rem] shadow-xl shadow-gray-100 border border-gray-50 overflow-hidden mb-10">
+          <div className="bg-[#0a0a0c] rounded-[2rem] border border-white/5 overflow-hidden mb-10 shadow-2xl">
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-gray-50/50 border-b border-gray-100">
-                  <tr className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">
+                <thead className="bg-white/5 border-b border-white/5">
+                  <tr className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-500">
                     <th className="py-5 px-8 text-left">#</th>
                     <th className="py-5 px-8 text-left">Position Title</th>
                     <th className="py-5 px-8 text-left">Posted Date</th>
@@ -127,23 +127,23 @@ const ManageJobs = () => {
                     <th className="py-5 px-8 text-center">Visibility</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-50">
+                <tbody className="divide-y divide-white/5">
                   {jobs.map((job, index) => (
-                    <tr key={index} className="hover:bg-gray-50/50 transition-colors group">
-                      <td className="py-5 px-8 text-sm font-bold text-gray-300">{index + 1}</td>
+                    <tr key={index} className="hover:bg-white/5 transition-colors group">
+                      <td className="py-5 px-8 text-sm font-bold text-gray-600">{index + 1}</td>
                       <td className="py-5 px-8">
-                        <p className="text-sm font-bold text-gray-900 group-hover:text-[#0056b3] transition-colors">{job.title}</p>
+                        <p className="text-sm font-bold text-white group-hover:text-[#d4af37] transition-colors">{job.title}</p>
                       </td>
-                      <td className="py-5 px-8 text-xs font-medium text-gray-500">{moment(job.date).format("MMM DD, YYYY")}</td>
+                      <td className="py-5 px-8 text-xs font-medium text-gray-400">{moment(job.date).format("MMM DD, YYYY")}</td>
                       <td className="py-5 px-8">
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-gray-500 uppercase tracking-tighter">
-                          <FiMapPin className="text-[#0056b3]" /> {job.location}
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-gray-400 uppercase tracking-tighter">
+                          <FiMapPin className="text-[#d4af37]" /> {job.location}
                         </div>
                       </td>
                       <td className="py-5 px-8">
                         <div className="flex justify-center">
                           <span className={`px-3 py-1 rounded-lg text-xs font-black tracking-widest ${
-                            job.applicants > 0 ? 'bg-blue-50 text-[#0056b3]' : 'bg-gray-100 text-gray-400'
+                            job.applicants > 0 ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'bg-white/5 text-gray-600'
                           }`}>
                             {job.applicants}
                           </span>
@@ -153,12 +153,12 @@ const ManageJobs = () => {
                         <div className="flex justify-center">
                           <label className="relative inline-flex items-center cursor-pointer">
                             <input
-                              type="checkbox"
-                              className="sr-only peer"
-                              checked={job.visible}
-                              onChange={() => changeJobVisiblity(job._id)}
+                               type="checkbox"
+                               className="sr-only peer"
+                               checked={job.visible}
+                               onChange={() => changeJobVisiblity(job._id)}
                             />
-                            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0056b3]"></div>
+                            <div className="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-white/20 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#d4af37]"></div>
                           </label>
                         </div>
                       </td>
@@ -172,7 +172,7 @@ const ManageJobs = () => {
           <div className="flex justify-end">
             <button
               onClick={() => navigate("/dashboard/add-job")}
-              className="px-8 py-4 bg-[#0056b3] hover:bg-[#004494] text-white font-black rounded-2xl shadow-lg shadow-blue-200 transition-all flex items-center gap-2 active:scale-95"
+              className="px-8 py-4 bg-[#d4af37] hover:bg-[#c29d2b] text-black font-black rounded-2xl shadow-lg shadow-yellow-500/10 transition-all flex items-center gap-2 active:scale-95"
             >
               <FiPlus /> Create New Role
             </button>

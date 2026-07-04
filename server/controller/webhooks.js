@@ -3,7 +3,7 @@ import User from "../models/User.js";
 
 /*
 =========================================================
-@desc    Clerk Webhook Handler for techRozgaar User Sync
+@desc    Clerk Webhook Handler for LEO Careers User Sync
 =========================================================
 */
 export const clerkWebhooks = async (req, res) => {
@@ -19,7 +19,7 @@ export const clerkWebhooks = async (req, res) => {
     const { data, type } = reqBody;
 
     if (!data || !type) {
-      return res.status(400).json({ error: "Malformed techRozgaar webhook data." });
+      return res.status(400).json({ error: "Malformed LEO Careers webhook data." });
     }
 
     // Verify SVIX headers for security
@@ -34,12 +34,12 @@ export const clerkWebhooks = async (req, res) => {
         const userData = {
           _id: data.id,
           email: data.email_addresses[0]?.email_address || "",
-          name: `${data.first_name || ""} ${data.last_name || ""}`.trim() || "techRozgaar User",
+          name: `${data.first_name || ""} ${data.last_name || ""}`.trim() || "LEO Careers User",
           image: data.image_url,
           resume: "",
         };
         await User.create(userData);
-        console.log(`[techRozgaar] New user synced: ${userData.name}`);
+        console.log(`[LEO Careers] New user synced: ${userData.name}`);
         return res.status(201).json({ success: true });
       }
 
@@ -50,24 +50,24 @@ export const clerkWebhooks = async (req, res) => {
           image: data.image_url,
         };
         await User.findByIdAndUpdate(data.id, userData);
-        console.log(`[techRozgaar] User profile updated: ${data.id}`);
+        console.log(`[LEO Careers] User profile updated: ${data.id}`);
         return res.json({ success: true });
       }
 
       case "user.deleted": {
         await User.findByIdAndDelete(data.id);
-        console.log(`[techRozgaar] User record purged: ${data.id}`);
+        console.log(`[LEO Careers] User record purged: ${data.id}`);
         return res.json({ success: true });
       }
 
       default:
-        return res.status(202).json({ message: "Ignored techRozgaar unhandled event type" });
+        return res.status(202).json({ message: "Ignored LEO Careers unhandled event type" });
     }
   } catch (error) {
-    console.error(`[techRozgaar Webhook Error]: ${error.message}`);
+    console.error(`[LEO Careers Webhook Error]: ${error.message}`);
     res.status(500).json({ 
       success: false, 
-      message: "techRozgaar Authentication Sync Error: " + error.message 
+      message: "LEO Careers Authentication Sync Error: " + error.message 
     });
   }
 };

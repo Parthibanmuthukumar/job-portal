@@ -3,6 +3,7 @@ import JobApplication from "../models/JobApplication.js";
 import Job from "../models/Job.js";
 import SavedJob from "../models/SavedJob.js";
 import { v2 as cloudinary } from "cloudinary";
+import { clerkClient } from "@clerk/express";
 
 /*
   ======================================================
@@ -11,15 +12,49 @@ import { v2 as cloudinary } from "cloudinary";
 */
 export const getUserData = async (req, res) => {
   try {
-    const userId = req.auth.userId;
+    console.log("[LEO Careers Debug] Incoming getUserData Request Headers:", req.headers);
+    console.log("[LEO Careers Debug] req.auth:", req.auth);
+    const userId = req.auth?.userId;
+    console.log("[LEO Careers Debug] userId:", userId);
 
-    const user = await User.findById(userId);
-
-    if (!user) {
-      return res.json({
+    if (!userId) {
+      return res.status(401).json({
         success: false,
-        message: "Candidate profile not found in techRozgaar database.",
+        message: "Candidate authentication required. Please sign in.",
       });
+    }
+
+    let user = await User.findById(userId);
+
+    // Automatically sync and create user record from Clerk if missing in MongoDB (e.g. localhost webhook limitation)
+    if (!user) {
+      console.log(`[LEO Careers] Syncing missing user ${userId} from Clerk...`);
+      let email = "";
+      let name = "LEO Careers User";
+      let image = "";
+
+      try {
+        const clerkUser = await clerkClient.users.getUser(userId);
+        email = clerkUser.emailAddresses[0]?.emailAddress || "";
+        name = `${clerkUser.firstName || ""} ${clerkUser.lastName || ""}`.trim() || "LEO Careers User";
+        image = clerkUser.imageUrl || "";
+      } catch (clerkError) {
+        console.warn(`[LEO Careers] Clerk API sync failed: ${clerkError.message}. Checking token claims fallback.`);
+        if (req.auth && req.auth.claims) {
+          email = req.auth.claims.email || req.auth.claims.primary_email_address || "";
+          name = req.auth.claims.name || `${req.auth.claims.first_name || ""} ${req.auth.claims.last_name || ""}`.trim() || "LEO Careers User";
+          image = req.auth.claims.picture || req.auth.claims.image_url || "";
+        }
+      }
+
+      user = await User.create({
+        _id: userId,
+        email,
+        name,
+        image,
+        resume: ""
+      });
+      console.log(`[LEO Careers] Automatically synced user record for: ${name}`);
     }
 
     res.json({
@@ -30,7 +65,7 @@ export const getUserData = async (req, res) => {
   } catch (error) {
     res.json({
       success: false,
-      message: "Profile Fetch Error: " + error.message,
+      message: "Profile Fetch & Sync Error: " + error.message,
     });
   }
 };
@@ -51,7 +86,7 @@ export const applyForJob = async (req, res) => {
     if (!job) {
       return res.json({
         success: false,
-        message: "The specified position is no longer active on the techRozgaar network.",
+        message: "The specified position is no longer active on the LEO Careers network.",
       });
     }
 
@@ -77,7 +112,7 @@ export const applyForJob = async (req, res) => {
 
     res.json({
       success: true,
-      message: "Application successfully transmitted to the hiring team via techRozgaar.",
+      message: "Application successfully transmitted to the hiring team via LEO Careers.",
     });
 
   } catch (error) {
@@ -125,6 +160,8 @@ export const updateUserResume = async (req, res) => {
     const userId = req.auth.userId;
     const resumeFile = req.file;
 
+    console.log(`[LEO Careers Upload] User: ${userId}, File:`, resumeFile);
+
     const user = await User.findById(userId);
 
     if (!user) {
@@ -135,11 +172,28 @@ export const updateUserResume = async (req, res) => {
     }
 
     if (resumeFile) {
-      // Uploading technical resume to techRozgaar secure storage
-      const uploadRes = await cloudinary.uploader.upload(resumeFile.path);
+      let resumeUrl = "";
+      
+      const hasCloudinary = 
+        process.env.CLOUDINARY_NAME && 
+        process.env.CLOUDINARY_NAME !== "dummy_cloudinary_name";
 
-      user.resume = uploadRes.secure_url;
+      if (hasCloudinary) {
+        try {
+          // Uploading technical resume to LEO Careers secure storage (Cloudinary)
+          const uploadRes = await cloudinary.uploader.upload(resumeFile.path);
+          resumeUrl = uploadRes.secure_url;
+        } catch (uploadError) {
+          console.warn("Cloudinary upload failed, falling back to local file hosting:", uploadError.message);
+          resumeUrl = `${req.protocol}://${req.get("host")}/uploads/${resumeFile.filename}`;
+        }
+      } else {
+        // Fallback to serving the file locally
+        resumeUrl = `${req.protocol}://${req.get("host")}/uploads/${resumeFile.filename}`;
+        console.log(`[LEO Careers] Saved resume locally at: ${resumeUrl}`);
+      }
 
+      user.resume = resumeUrl;
       await user.save();
     }
 
@@ -183,7 +237,7 @@ export const saveJob = async (req, res) => {
     if (alreadySaved) {
       return res.json({
         success: false,
-        message: "Role is already in your techRozgaar bookmarks.",
+        message: "Role is already in your LEO Careers bookmarks.",
       });
     }
 
@@ -227,6 +281,38 @@ export const getSavedJobs = async (req, res) => {
     res.json({
       success: false,
       message: "Fetch Error: " + error.message,
+    });
+  }
+};
+
+/*
+  ======================================================
+  @desc    Remove Bookmarked Opportunity
+  ======================================================
+*/
+export const removeSavedJob = async (req, res) => {
+  try {
+    const userId = req.auth.userId;
+    const { jobId } = req.body;
+
+    const result = await SavedJob.findOneAndDelete({ userId, jobId });
+
+    if (!result) {
+      return res.json({
+        success: false,
+        message: "Bookmark not found.",
+      });
+    }
+
+    res.json({
+      success: true,
+      message: "Role removed from your bookmarks.",
+    });
+
+  } catch (error) {
+    res.json({
+      success: false,
+      message: "Bookmark Removal Error: " + error.message,
     });
   }
 };

@@ -1,4 +1,10 @@
 import multer from "multer";
+import fs from "fs";
+
+// Ensure local uploads directory exists to prevent storage write crashes
+if (!fs.existsSync("uploads/")) {
+  fs.mkdirSync("uploads/");
+}
 
 // Configure file storage settings
 const storage = multer.diskStorage({

@@ -30,25 +30,30 @@ const AdminAllJobs = () => {
     useEffect(() => { fetchAllJobs(); }, []);
 
     return (
-        <div className="p-4">
-            <h2 className="text-2xl font-black mb-6">Global techRozgaar Postings</h2>
-            <div className="bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-sm">
+        <div className="container mx-auto">
+            <div className="mb-10">
+                <h1 className="text-3xl font-black tracking-tighter text-white">
+                    Global <span className="text-[#d4af37]">LEO Careers</span> Postings
+                </h1>
+                <p className="text-gray-400 font-medium mt-1">Master dashboard to oversee and manage all active vacancies across the network.</p>
+            </div>
+            <div className="bg-[#0a0a0c] rounded-[2rem] border border-white/5 overflow-hidden shadow-2xl">
                 <table className="w-full text-left">
-                    <thead className="bg-gray-50 border-b border-gray-100">
-                        <tr className="text-[10px] font-black uppercase tracking-widest text-gray-400">
-                            <th className="p-5">Company</th>
+                    <thead className="bg-white/5 border-b border-white/5">
+                        <tr className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-500">
+                            <th className="p-5 pl-8">Company</th>
                             <th className="p-5">Position</th>
-                            <th className="p-5">Actions</th>
+                            <th className="p-5 pr-8">Actions</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody className="divide-y divide-white/5">
                         {allJobs.map((job) => (
-                            <tr key={job._id} className="border-b border-gray-50 hover:bg-gray-50/50">
-                                <td className="p-5 font-bold text-gray-600">{job.companyId?.name}</td>
-                                <td className="p-5 font-medium text-gray-900">{job.title}</td>
-                                <td className="p-5 flex gap-4">
-                                    <button className="text-blue-600"><Edit3 size={18}/></button>
-                                    <button onClick={() => deleteJob(job._id)} className="text-red-500"><Trash2 size={18}/></button>
+                            <tr key={job._id} className="hover:bg-white/5 transition-colors group">
+                                <td className="p-5 pl-8 font-bold text-gray-400">{job.companyId?.name}</td>
+                                <td className="p-5 font-bold text-white group-hover:text-[#d4af37] transition-colors">{job.title}</td>
+                                <td className="p-5 pr-8 flex gap-4">
+                                    <button className="text-[#d4af37] hover:text-[#ffd700] transition-colors"><Edit3 size={18}/></button>
+                                    <button onClick={() => deleteJob(job._id)} className="text-red-400 hover:text-red-500 transition-colors"><Trash2 size={18}/></button>
                                 </td>
                             </tr>
                         ))}

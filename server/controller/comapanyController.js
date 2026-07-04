@@ -22,24 +22,40 @@ export const registerCompany = async (req, res) => {
     const exists = await Company.findOne({ email });
 
     if (exists) {
-      return res.json({ success: false, message: "This email is already registered on techRozgaar." });
+      return res.json({ success: false, message: "This email is already registered on LEO Careers." });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Uploading company logo to Cloudinary
-    const upload = await cloudinary.uploader.upload(imageFile.path);
+    // Uploading company logo to Cloudinary with local fallback
+    let imageUrl = "";
+    const hasCloudinary = 
+      process.env.CLOUDINARY_NAME && 
+      process.env.CLOUDINARY_NAME !== "dummy_cloudinary_name";
+
+    if (hasCloudinary) {
+      try {
+        const uploadRes = await cloudinary.uploader.upload(imageFile.path);
+        imageUrl = uploadRes.secure_url;
+      } catch (uploadError) {
+        console.warn("Cloudinary logo upload failed, falling back to local file hosting:", uploadError.message);
+        imageUrl = `${req.protocol}://${req.get("host")}/uploads/${imageFile.filename}`;
+      }
+    } else {
+      imageUrl = `${req.protocol}://${req.get("host")}/uploads/${imageFile.filename}`;
+      console.log(`[LEO Careers] Saved company logo locally at: ${imageUrl}`);
+    }
 
     const company = await Company.create({
       name,
       email,
       password: hashedPassword,
-      image: upload.secure_url,
+      image: imageUrl,
     });
 
     res.json({
       success: true,
-      message: "Welcome to techRozgaar! Your partner account is ready.",
+      message: "Welcome to LEO Careers! Your partner account is ready.",
       token: generateToken({ companyId: company._id }),
       company: {
         _id: company._id,
@@ -50,7 +66,7 @@ export const registerCompany = async (req, res) => {
     });
 
   } catch (error) {
-    res.json({ success: false, message: "techRozgaar Server Error: " + error.message });
+    res.json({ success: false, message: "LEO Careers Server Error: " + error.message });
   }
 };
 
@@ -147,7 +163,7 @@ export const postJob = async (req, res) => {
 
     res.json({ 
       success: true, 
-      message: "Position successfully published to the techRozgaar network.",
+      message: "Position successfully published to the LEO Careers network.",
       job 
     });
 
@@ -226,7 +242,7 @@ export const ChangeJobApplicationStatus = async (req, res) => {
 
     res.json({
       success: true,
-      message: "Candidate status successfully updated in your techRozgaar pipeline.",
+      message: "Candidate status successfully updated in your LEO Careers pipeline.",
     });
 
   } catch (error) {

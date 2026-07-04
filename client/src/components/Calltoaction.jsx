@@ -5,30 +5,31 @@ import CtaBackground from "../assets/calltoaction.jpg";
 
 const CallToAction = () => {
   return (
-    <section className="relative px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <section className="relative px-4 py-16 sm:px-6 lg:px-8 lg:py-24" style={{ perspective: 1000 }}>
       {/* Background with optimized brand gradient overlay */}
-      <div className="absolute inset-0 overflow-hidden rounded-[3rem] mx-4 my-2">
+      <div className="absolute inset-0 overflow-hidden rounded-[3rem] mx-4 my-2 bg-[#0a0a0c]">
         <img
           src={CtaBackground}
           alt="Tech professionals collaborating"
-          className="object-cover w-full h-full"
+          className="object-cover w-full h-full opacity-10"
         />
-        {/* techRozgaar Signature Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#001f3f]/90 via-[#0056b3]/80 to-indigo-900/70"></div>
+        {/* LEO Careers Signature Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0c] via-black/80 to-[#d4af37]/10"></div>
       </div>
 
       {/* Content container */}
       <div className="relative max-w-6xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, rotateX: 10, scale: 0.95 }}
+          whileInView={{ opacity: 1, rotateX: 0, scale: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: true }}
-          className="px-8 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20 rounded-3xl backdrop-blur-md bg-white/5 border border-white/10 shadow-2xl overflow-hidden"
+          viewport={{ once: false, amount: 0.2 }}
+          style={{ transformStyle: "preserve-3d" }}
+          className="px-8 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20 rounded-3xl backdrop-blur-md bg-[#0e0e13]/60 border border-white/5 shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden"
         >
           {/* Decorative glow elements */}
-          <div className="absolute -top-24 -right-24 w-80 h-80 bg-blue-500 rounded-full mix-blend-screen filter blur-[100px] opacity-20"></div>
-          <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-cyan-500 rounded-full mix-blend-screen filter blur-[100px] opacity-20"></div>
+          <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#d4af37] rounded-full mix-blend-screen filter blur-[100px] opacity-10"></div>
+          <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-yellow-400 rounded-full mix-blend-screen filter blur-[100px] opacity-10"></div>
 
           {/* Main content */}
           <div className="relative text-center">
@@ -39,9 +40,9 @@ const CallToAction = () => {
               transition={{ delay: 0.2, duration: 0.5 }}
               className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
             >
-              <span className="block mb-2">Ready to Level Up?</span>
+              <span className="block mb-2 font-primary">Ready to Level Up?</span>
               <span className="block italic">
-                with <span className="text-white">Tech</span><span className="text-blue-400">Rozgaar</span>
+                with <span className="text-white uppercase font-light">LEO</span> <span className="text-[#d4af37] font-bold">Careers</span>
               </span>
             </motion.h2>
 
@@ -50,9 +51,9 @@ const CallToAction = () => {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="max-w-2xl mx-auto mt-8 text-lg md:text-xl text-blue-100 font-light leading-relaxed"
+              className="max-w-2xl mx-auto mt-8 text-lg md:text-xl text-gray-400 font-light leading-relaxed"
             >
-              Connecting India's brightest tech minds with world-class opportunities. 
+              Connecting the world's finest technical minds with premium enterprises. 
               Your future is one click away.
             </motion.p>
 
@@ -64,9 +65,9 @@ const CallToAction = () => {
               className="flex flex-col justify-center gap-4 mt-12 sm:flex-row sm:gap-6"
             >
               <motion.button
-                whileHover={{ scale: 1.05, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.1)" }}
+                whileHover={{ scale: 1.05, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.5)" }}
                 whileTap={{ scale: 0.95 }}
-                className="flex items-center justify-center px-10 py-4 text-base font-bold text-white transition-all bg-[#0056b3] rounded-2xl hover:bg-[#004494] shadow-xl group"
+                className="flex items-center justify-center px-10 py-4 text-base font-bold text-black transition-all bg-[#d4af37] rounded-2xl hover:bg-[#ffd700] shadow-xl shadow-yellow-500/10 group"
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               >
                 <FiSearch className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform" />
@@ -74,9 +75,9 @@ const CallToAction = () => {
               </motion.button>
 
               <motion.button
-                whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.1)" }}
+                whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.05)" }}
                 whileTap={{ scale: 0.95 }}
-                className="flex items-center justify-center px-10 py-4 text-base font-bold text-white transition-all border-2 border-white/30 backdrop-blur-sm rounded-2xl hover:border-white"
+                className="flex items-center justify-center px-10 py-4 text-base font-bold text-white transition-all border border-white/10 backdrop-blur-sm rounded-2xl hover:border-[#d4af37]"
                 onClick={() => window.location.href = '/'}
               >
                 <span>Hire Talent</span>
@@ -93,15 +94,15 @@ const CallToAction = () => {
             >
               <div className="flex -space-x-3">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="w-10 h-10 rounded-full border-2 border-[#001f3f] bg-gray-300 overflow-hidden">
+                  <div key={i} className="w-10 h-10 rounded-full border-2 border-[#0a0a0c] bg-[#1c1c22] overflow-hidden">
                     <img src={`https://i.pravatar.cc/100?img=${i+10}`} alt="User" />
                   </div>
                 ))}
-                <div className="w-10 h-10 rounded-full border-2 border-[#001f3f] bg-[#0056b3] flex items-center justify-center text-[10px] font-bold text-white">
+                <div className="w-10 h-10 rounded-full border-2 border-[#0a0a0c] bg-[#d4af37] flex items-center justify-center text-[10px] font-bold text-black">
                   +10k
                 </div>
               </div>
-              <p className="text-sm font-medium text-blue-200 uppercase tracking-[0.2em]">
+              <p className="text-sm font-medium text-gray-500 uppercase tracking-[0.2em]">
                 Join 10,000+ Developers Growing with Us
               </p>
             </motion.div>

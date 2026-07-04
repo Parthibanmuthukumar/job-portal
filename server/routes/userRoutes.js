@@ -6,8 +6,9 @@ import {
   updateUserResume,
   saveJob,
   getSavedJobs,
+  removeSavedJob,
 } from "../controller/userController.js";
-
+import { requireAuth } from "../middleware/authMiddleware.js";
 import upload from "../config/multer.js";
 
 const router = express.Router();
@@ -19,7 +20,8 @@ const router = express.Router();
 @access  Private (Candidate)
 =========================================================
 */
-router.get("/profile", getUserData);
+router.get("/profile", requireAuth, getUserData);
+router.get("/user", requireAuth, getUserData); // Client alias
 
 /*
 =========================================================
@@ -28,7 +30,7 @@ router.get("/profile", getUserData);
 @access  Private (Candidate)
 =========================================================
 */
-router.post("/apply", applyForJob);
+router.post("/apply", requireAuth, applyForJob);
 
 /*
 =========================================================
@@ -37,7 +39,7 @@ router.post("/apply", applyForJob);
 @access  Private (Candidate)
 =========================================================
 */
-router.get("/applications", getUserJobApplications);
+router.get("/applications", requireAuth, getUserJobApplications);
 
 /*
 =========================================================
@@ -46,7 +48,8 @@ router.get("/applications", getUserJobApplications);
 @access  Private (Candidate)
 =========================================================
 */
-router.post("/resume", upload.single("resume"), updateUserResume);
+router.post("/resume", requireAuth, upload.single("resume"), updateUserResume);
+router.post("/update-resume", requireAuth, upload.single("resume"), updateUserResume); // Client alias
 
 /*
 =========================================================
@@ -55,7 +58,8 @@ router.post("/resume", upload.single("resume"), updateUserResume);
 @access  Private (Candidate)
 =========================================================
 */
-router.post("/save-job", saveJob);
+router.post("/save-job", requireAuth, saveJob);
+router.post("/remove-saved-job", requireAuth, removeSavedJob);
 
 /*
 =========================================================
@@ -64,6 +68,6 @@ router.post("/save-job", saveJob);
 @access  Private (Candidate)
 =========================================================
 */
-router.get("/saved-jobs", getSavedJobs);
+router.get("/saved-jobs", requireAuth, getSavedJobs);
 
 export default router;

@@ -54,3 +54,16 @@ export const protectAdmin = async (req, res, next) => {
     });
   }
 };
+
+/*
+  NEW: Middleware to require Clerk User Auth
+*/
+export const requireAuth = (req, res, next) => {
+  if (!req.auth || !req.auth.userId) {
+    return res.status(401).json({
+      success: false,
+      message: "Authentication required. Please sign in.",
+    });
+  }
+  next();
+};

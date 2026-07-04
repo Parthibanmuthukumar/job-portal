@@ -15,7 +15,8 @@ import {
   Calendar,
   Globe,
   ShieldCheck,
-  Users
+  Users,
+  BarChart2
 } from "lucide-react";
 
 const Dashboard = () => {
@@ -52,6 +53,7 @@ const Dashboard = () => {
   const logout = () => {
     setCompanyToken(null);
     localStorage.removeItem("companyToken");
+    localStorage.removeItem("companyData");
     setCompanyData(null);
     navigate("/");
   };
@@ -61,6 +63,7 @@ const Dashboard = () => {
     { path: "manage-job", label: "Job Console", icon: <LayoutDashboard size={18} /> },
     { path: "add-job", label: "Post New Role", icon: <PlusCircle size={18} /> },
     { path: "view-applications", label: "Talent Pipeline", icon: <Inbox size={18} /> },
+    { path: "analytics", label: "Analytics", icon: <BarChart2 size={18} /> },
   ];
 
   // ADMIN ONLY NAVIGATION ITEMS
@@ -72,7 +75,7 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="flex h-screen bg-[#f8fafc] font-[Poppins] overflow-hidden">
+    <div className="flex h-screen bg-[#0a0a0c] font-primary overflow-hidden text-white">
       
       {/* Dynamic Sidebar */}
       <AnimatePresence mode="wait">
@@ -82,7 +85,7 @@ const Dashboard = () => {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: -300, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed lg:static left-0 top-0 w-72 h-full bg-white border-r border-gray-100 z-50 flex flex-col shadow-2xl lg:shadow-none"
+            className="fixed lg:static left-0 top-0 w-72 h-full bg-[#0e0e13] border-r border-white/5 z-50 flex flex-col shadow-2xl lg:shadow-none"
           >
             {/* Sidebar Branding */}
             <div className="p-8">
@@ -90,17 +93,13 @@ const Dashboard = () => {
                 onClick={() => navigate("/")} 
                 className="flex items-center gap-2 cursor-pointer group mb-10"
               >
-                <div className="bg-[#0056b3] p-1.5 rounded-lg shadow-lg shadow-blue-200">
-                  <Zap size={18} className="text-white fill-white/20" />
-                </div>
-                <span className="text-xl tracking-tighter">
-                  <span className="font-black text-gray-900">Tech</span>
-                  <span className="font-medium text-[#0056b3]">Rozgaar</span>
+                <span className="text-xl font-light tracking-widest text-white uppercase font-primary transition-colors group-hover:text-[#d4af37]">
+                  LEO <span className="bg-gradient-to-r from-[#ffd700] to-[#d4af37] bg-clip-text text-transparent font-bold">Careers</span>
                 </span>
               </div>
 
               <div className="space-y-2">
-                <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4 px-4">
+                <p className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] mb-4 px-4">
                   {companyData?.role === 'admin' ? "Master Control" : "Menu"}
                 </p>
                 {navItems.map(({ path, label, icon }, i) => (
@@ -110,8 +109,8 @@ const Dashboard = () => {
                     className={({ isActive }) => `
                       flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 text-sm font-bold tracking-tight
                       ${isActive 
-                        ? "bg-[#0056b3] text-white shadow-xl shadow-blue-100 scale-[1.02]" 
-                        : "text-gray-500 hover:bg-gray-50 hover:text-gray-900"}
+                        ? "bg-[#d4af37] text-black shadow-xl shadow-yellow-500/10 scale-[1.02]" 
+                        : "text-gray-400 hover:bg-white/5 hover:text-white"}
                     `}
                   >
                     {icon}
@@ -123,14 +122,14 @@ const Dashboard = () => {
 
             {/* Sidebar Footer / Profile */}
             <div className="mt-auto p-6">
-              <div className={`rounded-[2rem] p-4 border transition-colors ${companyData?.role === 'admin' ? 'bg-indigo-50 border-indigo-100' : 'bg-gray-50 border-gray-100'}`}>
+              <div className="rounded-[2rem] p-4 border border-white/5 transition-colors bg-[#0a0a0c]">
                 <div className="flex items-center gap-3">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-white font-black shadow-md ${companyData?.role === 'admin' ? 'bg-indigo-600' : 'bg-[#0056b3]'}`}>
-                    {companyData?.name?.[0] || "T"}
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#d4af37] text-black font-black shadow-md">
+                    {companyData?.name?.[0] || "L"}
                   </div>
                   <div className="overflow-hidden">
-                    <p className="text-sm font-bold text-gray-900 truncate">{companyData?.name}</p>
-                    <p className={`text-[10px] font-bold uppercase tracking-widest flex items-center gap-1 ${companyData?.role === 'admin' ? 'text-indigo-600' : 'text-blue-600'}`}>
+                    <p className="text-sm font-bold text-white truncate">{companyData?.name}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-widest flex items-center gap-1 text-[#d4af37]">
                        {companyData?.role === 'admin' ? <><ShieldCheck size={10}/> Master Admin</> : "Partner Portal"}
                     </p>
                   </div>
@@ -148,37 +147,37 @@ const Dashboard = () => {
       </AnimatePresence>
 
       {/* Content Wrapper */}
-      <div className="flex-1 flex flex-col min-w-0 bg-[#f8fafc]">
+      <div className="flex-1 flex flex-col min-w-0 bg-[#0a0a0c]">
         
         {/* Futuristic Header */}
         <motion.header
           initial={{ y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="h-24 bg-white/80 backdrop-blur-md border-b border-gray-100 px-8 flex justify-between items-center z-40"
+          className="h-24 bg-[#0e0e13]/85 backdrop-blur-md border-b border-white/5 px-8 flex justify-between items-center z-40"
         >
           <div className="flex items-center gap-4">
              <button 
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-              className="p-2 bg-gray-50 rounded-xl text-gray-400 hover:text-[#0056b3] transition-colors"
+              className="p-2 bg-[#1c1c22] border border-white/5 rounded-xl text-gray-400 hover:text-[#d4af37] transition-colors"
              >
                {isSidebarOpen ? <ChevronLeft size={20}/> : <ChevronRight size={20}/>}
              </button>
              <div>
-                <h1 className="text-xl font-black text-gray-900 tracking-tight">
+                <h1 className="text-xl font-black text-white tracking-tight">
                   {activeTab.replace(/-/g, " ").replace(/\b\w/g, l => l.toUpperCase()) || "Dashboard"}
                 </h1>
-                <div className="flex items-center gap-3 text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">
+                <div className="flex items-center gap-3 text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-1">
                   <span className="flex items-center gap-1"><Calendar size={12}/> {currentTime.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
-                  <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
+                  <span className="w-1 h-1 bg-white/10 rounded-full"></span>
                   <span className="flex items-center gap-1"><Clock size={12}/> {currentTime.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>
                 </div>
              </div>
           </div>
 
           <div className="hidden md:flex flex-col items-end">
-            <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">{getGreeting()}</span>
-            <span className="text-sm font-black text-gray-900 flex items-center gap-2">
-              {companyData?.role === 'admin' && <ShieldCheck size={16} className="text-indigo-600"/>}
+            <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">{getGreeting()}</span>
+            <span className="text-sm font-black text-white flex items-center gap-2">
+              {companyData?.role === 'admin' && <ShieldCheck size={16} className="text-[#d4af37]"/>}
               {companyData?.name}
             </span>
           </div>
@@ -191,7 +190,7 @@ const Dashboard = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 p-8 min-h-full"
+            className="bg-[#0e0e13] rounded-[2.5rem] border border-white/5 p-8 min-h-full"
           >
             <Outlet />
           </motion.div>
@@ -201,8 +200,8 @@ const Dashboard = () => {
       <style dangerouslySetInnerHTML={{ __html: `
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.2); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #d4af37; }
       `}} />
     </div>
   );

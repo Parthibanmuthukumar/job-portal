@@ -10,6 +10,7 @@ import companyRoutes from './routes/companyRoutes.js'
 import connectCloudinary from './config/cloudinary.js';
 import JobRoutes from './routes/jobRoutes.js';
 import userRoutes from './routes/userRoutes.js';
+import adminRouter from './routes/adminRoutes.js';
 import { clerkMiddleware } from '@clerk/express';
 // Initialize Express
 const app = express();
@@ -21,6 +22,7 @@ await connectCloudinary();
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use("/uploads", express.static("uploads"));
 app.use(clerkMiddleware());
 
 // Routes
@@ -35,6 +37,7 @@ app.post('/webhooks',clerkWebhooks)
 app.use('/api/company',companyRoutes)
 app.use('/api/jobs', JobRoutes)
 app.use('/api/users', userRoutes)
+app.use('/api/admin', adminRouter)
 
 // Start the server
 const port = process.env.PORT || 3000;

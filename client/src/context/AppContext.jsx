@@ -28,6 +28,7 @@ export const AppContextProvider = (props) => {
 
     const [userData,setUserData] = useState(null)
     const [userApplications,setUserApplications] = useState(null)
+    const [savedJobs, setSavedJobs] = useState([])
 
     // Function to Fetch Jobs data
     const fetchJobs = async () => {
@@ -55,17 +56,27 @@ const fetchCompanyData = async () => {
     try {
         const response = await axios.get(backendUrl + '/api/company/company',{headers: {token: companyToken}});
         const data = response.data;
-        console.log(data); // Move the console.log statement here
+        console.log(data);
 
         if(data.success){
             setCompanyData(data.company);
         }
         else{
             toast.error(data.message);
+            setCompanyToken(null);
+            setCompanyData(null);
+            localStorage.removeItem('companyToken');
+            localStorage.removeItem('companyData');
         }
 
     } catch (error) {
-        toast.error(error.message);
+        toast.error(error.response?.data?.message || error.message);
+        if (error.response?.status === 401 || error.response?.status === 403) {
+            setCompanyToken(null);
+            setCompanyData(null);
+            localStorage.removeItem('companyToken');
+            localStorage.removeItem('companyData');
+        }
     }
 }
 
@@ -110,6 +121,81 @@ const fetchUserData = async () => {
     }
   }
 
+// Function to fetch Saved Jobs
+const fetchSavedJobs = async () => {
+    try {
+        const token = await getToken();
+        if (!token) return;
+
+        const { data } = await axios.get(backendUrl + "/api/users/saved-jobs", {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+
+        if (data.success) {
+            setSavedJobs(data.savedJobs);
+        } else {
+            toast.error(data.message);
+        }
+    } catch (error) {
+        console.error("Failed to load bookmarks:", error.message);
+    }
+};
+
+// Function to Save a Job
+const saveJob = async (jobId) => {
+    try {
+        const token = await getToken();
+        if (!token) {
+            toast.warning("Please sign in to bookmark roles.");
+            return false;
+        }
+
+        const { data } = await axios.post(
+            backendUrl + "/api/users/save-job",
+            { jobId },
+            { headers: { Authorization: `Bearer ${token}` } }
+        );
+
+        if (data.success) {
+            toast.success(data.message);
+            fetchSavedJobs();
+            return true;
+        } else {
+            toast.error(data.message);
+            return false;
+        }
+    } catch (error) {
+        toast.error(error.response?.data?.message || error.message);
+        return false;
+    }
+};
+
+// Function to Remove a Saved Job
+const removeSavedJob = async (jobId) => {
+    try {
+        const token = await getToken();
+        if (!token) return false;
+
+        const { data } = await axios.post(
+            backendUrl + "/api/users/remove-saved-job",
+            { jobId },
+            { headers: { Authorization: `Bearer ${token}` } }
+        );
+
+        if (data.success) {
+            toast.success(data.message);
+            fetchSavedJobs();
+            return true;
+        } else {
+            toast.error(data.message);
+            return false;
+        }
+    } catch (error) {
+        toast.error(error.response?.data?.message || error.message);
+        return false;
+    }
+};
+
 useEffect(() => {
     fetchJobs();
 
@@ -130,6 +216,8 @@ useEffect(() => {
     if (companyData) {
       const storedCompanyData = JSON.stringify(companyData);
       localStorage.setItem('companyData', storedCompanyData);
+    } else {
+      localStorage.removeItem('companyData');
     }
   }, [companyData]);
 
@@ -144,6 +232,11 @@ useEffect(() => {
     if (user) {
       fetchUserData();
       fetchUserApplications();
+      fetchSavedJobs();
+    } else {
+      setUserData(null);
+      setUserApplications(null);
+      setSavedJobs([]);
     }
   }, [user]);
   
@@ -160,7 +253,11 @@ useEffect(() => {
         userData, setUserData,
         userApplications, setUserApplications,
         fetchUserData,
-        fetchUserApplications
+        fetchUserApplications,
+        savedJobs, setSavedJobs,
+        fetchSavedJobs,
+        saveJob,
+        removeSavedJob
       
     }
 

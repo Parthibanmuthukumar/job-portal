@@ -22,7 +22,7 @@ export const getJobs = async (req, res) => {
   } catch (error) {
     res.json({ 
       success: false, 
-      message: "techRozgaar Data Service Error: " + error.message 
+      message: "LEO Careers Data Service Error: " + error.message 
     });
   }
 };
@@ -42,7 +42,7 @@ export const getJobById = async (req, res) => {
     if (!job) {
       return res.json({
         success: false,
-        message: "The requested position could not be located on the techRozgaar network.",
+        message: "The requested position could not be located on the LEO Careers network.",
       });
     }
 
@@ -54,7 +54,7 @@ export const getJobById = async (req, res) => {
   } catch (error) {
     res.json({ 
       success: false, 
-      message: "techRozgaar Fetch Error: " + error.message 
+      message: "LEO Careers Fetch Error: " + error.message 
     });
   }
 };

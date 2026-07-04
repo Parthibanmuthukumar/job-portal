@@ -1,13 +1,13 @@
 /* 
-   techRozgaar Premium Loader 
-   Branding: Blue (#2563eb) to Cyan (#06b6d4)
+   LEO Careers Premium Loader 
+   Branding: Gold (#d4af37) to Light Gold (#ffd700)
 */ 
 
 .loader {
     --duration: 3s;
-    --primary: #2563eb;          /* techRozgaar Deep Blue */
-    --primary-light: #06b6d4;    /* techRozgaar Cyan */
-    --primary-rgba: rgba(37, 99, 235, 0);
+    --primary: #d4af37;          /* LEO Careers Gold */
+    --primary-light: #ffd700;    /* LEO Careers Light Gold */
+    --primary-rgba: rgba(212, 175, 55, 0);
     width: 200px;
     height: 320px;
     position: relative;
@@ -29,7 +29,7 @@
     position: absolute;
     right: 32%;
     bottom: -11px;
-    background: #ffffff; /* Change this if your site background is not white */
+    background: #0a0a0c; /* Matches site background */
     transform: translateZ(200px) rotate(var(--r));
     -webkit-animation: mask var(--duration) linear forwards infinite;
     animation: mask var(--duration) linear forwards infinite;

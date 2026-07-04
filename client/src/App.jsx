@@ -3,12 +3,17 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import Applications from "./pages/Applications";
 import ApplyJob from "./pages/ApplyJob";
+import Jobs from "./pages/Jobs";
 import RecruiterLogin from "./components/RecruiterLogin";
 import { AppContext } from "./context/AppContext";
 import Dashboard from "./pages/Dashboard";
 import AddJob from "./pages/AddJob";
 import ManageJobs from "./pages/ManageJobs";
 import ViewApplications from "./pages/ViewApplications";
+import AdminAllJobs from "./pages/AdminAllJobs";
+import ManagePartners from "./pages/ManagePartners";
+import AIResumeMatcher from "./pages/AIResumeMatcher";
+import AnalyticsDashboard from "./pages/AnalyticsDashboard";
 import "quill/dist/quill.snow.css";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -23,7 +28,7 @@ const App = () => {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen bg-white selection:bg-blue-100 selection:text-[#0056b3]">
+    <div className="min-h-screen bg-[#0a0a0c] text-white selection:bg-[#d4af37]/30 selection:text-[#d4af37]">
       {/* Recruiter Authentication Overlay */}
       {showRecruiterLogin && <RecruiterLogin />}
 
@@ -41,8 +46,10 @@ const App = () => {
         theme="light"
         toastStyle={{ 
           borderRadius: '16px', 
-          border: '1px solid #f1f5f9',
-          boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.05)' 
+          border: '1px solid #e2e8f0',
+          background: 'rgba(255, 255, 255, 0.95)',
+          color: '#0f172a',
+          boxShadow: '0 10px 30px -10px rgba(10, 102, 194, 0.12)' 
         }}
       />
 
@@ -51,6 +58,8 @@ const App = () => {
         <Route path="/" element={<Home />} />
         <Route path="/apply-job/:id" element={<ApplyJob />} />
         <Route path="/applications" element={<Applications />} />
+        <Route path="/jobs" element={<Jobs />} />
+        <Route path="/ai-matcher" element={<AIResumeMatcher />} />
 
         {/* Enterprise / Recruiter Routes */}
         <Route path="/recruiter-login" element={<RecruiterLogin />} />
@@ -62,10 +71,13 @@ const App = () => {
               <Route path="add-job" element={<AddJob />} />
               <Route path="manage-job" element={<ManageJobs />} />
               <Route path="view-applications" element={<ViewApplications />} />
+              <Route path="all-listings" element={<AdminAllJobs />} />
+              <Route path="manage-partners" element={<ManagePartners />} />
+              <Route path="analytics" element={<AnalyticsDashboard />} />
             </>
           ) : (
             /* Fallback or Unauthorized UI could go here if needed */
-            <Route path="*" element={<div className="flex items-center justify-center h-full font-bold text-gray-400">Please Sign In to Access Dashboard</div>} />
+            <Route path="*" element={<div className="flex items-center justify-center h-full font-bold text-gray-500">Please Sign In to Access Dashboard</div>} />
           )}
         </Route>
       </Routes>
@@ -73,8 +85,8 @@ const App = () => {
       {/* Global Brand Overrides */}
       <style dangerouslySetInnerHTML={{ __html: `
         :root {
-          --brand-blue: #0056b3;
-          --brand-dark: #0f172a;
+          --brand-blue: #0a66c2;
+          --brand-dark: #f8fafc;
         }
         .Toastify__progress-bar--success {
           background: var(--brand-blue) !important;
@@ -82,19 +94,19 @@ const App = () => {
         .Toastify__toast-icon--success svg {
           fill: var(--brand-blue) !important;
         }
-        /* Custom scrollbar for techRozgaar */
+        /* Custom scrollbar for LEO Careers */
         ::-webkit-scrollbar {
           width: 8px;
         }
         ::-webkit-scrollbar-track {
-          background: #f1f5f9;
+          background: #f8fafc;
         }
         ::-webkit-scrollbar-thumb {
-          background: #cbd5e1;
+          background: rgba(10, 102, 194, 0.2);
           border-radius: 10px;
         }
         ::-webkit-scrollbar-thumb:hover {
-          background: #0056b3;
+          background: #0a66c2;
         }
       `}} />
     </div>

@@ -1,16 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
 @tailwind base;  
 @tailwind components;  
 @tailwind utilities;
 
 :root {
-    --tech-black: #0f172a;      /* Deep Slate for "Tech" */
-    --rozgaar-blue: #0056b3;    /* LinkedIn Blue for "Rozgaar" */
-    --rozgaar-light: #e0f2fe;
+    --gold:            #0a66c2;
+    --gold-bright:     #004182;
+    --gold-dim:        rgba(10, 102, 194, 0.08);
+    --gold-glow:       rgba(10, 102, 194, 0.15);
+    
+    --bg:              #f8fafc;
+    --bg-panel:        #ffffff;
+    --border:          #e2e8f0;
+    --border-hi:       #cbd5e1;
+    
+    --txt-hi:          #0f172a;
+    --txt-mid:         #475569;
+    --txt-lo:          #94a3b8;
+    --txt-gold:        #0a66c2;
 }
 
 * {
-    font-family: "Outfit", sans-serif;
+    font-family: "Outfit", "Inter", sans-serif;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -19,55 +30,58 @@
 @layer base {
     html {
         scroll-behavior: smooth;
+        background-color: var(--bg);
     }
     
     body {
-        @apply bg-white text-slate-900 overflow-x-hidden;
+        @apply bg-[#f8fafc] text-slate-900 overflow-x-hidden;
+        background-color: var(--bg);
+        color: var(--txt-hi);
     }
 
-    /* Professional Selection Color */
+    /* Premium Selection Color */
     ::selection {
-        background-color: var(--rozgaar-blue);
-        color: white;
+        background-color: var(--gold-glow);
+        color: var(--gold);
     }
 }
 
-/* Custom Slim Scrollbar for techRozgaar */
+/* Custom Gold Scrollbar */
 ::-webkit-scrollbar {
-    width: 6px;
+    width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    background: transparent;
+    background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
+    background: rgba(10, 102, 194, 0.2);
     border-radius: 10px;
     transition: background 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--rozgaar-blue);
+    background: var(--gold);
 }
 
-/* Branded Utility Classes */
+/* Branded Utility Classes mapping old names to the new gold brand */
 .text-rozgaar {
-    color: var(--rozgaar-blue);
+    color: var(--gold);
 }
 
 .bg-rozgaar {
-    background-color: var(--rozgaar-blue);
+    background-color: var(--gold);
 }
 
 /* 
    Rich Text Styling (Quill Output)
-   Refined for techRozgaar Job Descriptions
+   Refined for Dark Premium Job Descriptions
 */
 .rich-text { 
     font-size: 16px; 
     line-height: 1.8;
-    color: #475569; /* Slate 600 */
+    color: var(--txt-mid);
 }
 
 .rich-text p { 
@@ -75,11 +89,12 @@
 }
 
 .rich-text h1, .rich-text h2, .rich-text h3 { 
-    color: var(--tech-black);
+    color: var(--txt-hi);
     font-weight: 800;
     margin-top: 24px;
     margin-bottom: 12px;
     letter-spacing: -0.02em;
+    font-family: "Outfit", sans-serif;
 }
 
 .rich-text h1 { font-size: 2.25rem; }
@@ -88,7 +103,7 @@
 
 .rich-text strong { 
     font-weight: 700;
-    color: var(--tech-black);
+    color: var(--txt-hi);
 }
 
 .rich-text ul { 
@@ -103,10 +118,10 @@
     margin-bottom: 8px;
 }
 
-/* Custom blue bullet points */
+/* Custom gold bullet points */
 .rich-text ul li::before {
     content: "•";
-    color: var(--rozgaar-blue);
+    color: var(--gold);
     font-weight: bold;
     position: absolute;
     left: 0;
@@ -124,7 +139,7 @@
 }
 
 .rich-text a {
-    color: var(--rozgaar-blue);
+    color: var(--gold);
     text-decoration: underline;
     text-underline-offset: 4px;
 }
@@ -151,10 +166,24 @@
     animation: gradient 5s ease infinite;
 }
 
-/* Glassmorphism Utility */
+/* Premium Light Glassmorphism Utility */
 .glass-effect {
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.premium-card {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--border);
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.premium-card:hover {
+    border-color: var(--gold-glow);
+    box-shadow: 0 10px 30px -10px rgba(10, 102, 194, 0.08);
+    transform: translateY(-2px);
 }

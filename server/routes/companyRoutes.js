@@ -41,6 +41,7 @@ router.post("/login", loginCompany);
 =========================================================
 */
 router.get("/profile", protectCompany, getCompanyData);
+router.get("/company", protectCompany, getCompanyData); // Client alias
 
 /*
 =========================================================
@@ -59,6 +60,7 @@ router.post("/jobs", protectCompany, postJob);
 =========================================================
 */
 router.get("/jobs", protectCompany, getCompanyPostedJobs);
+router.get("/list-jobs", protectCompany, getCompanyPostedJobs); // Client alias
 
 /*
 =========================================================
@@ -77,6 +79,7 @@ router.get("/applicants", protectCompany, getCompanyJobApplicants);
 =========================================================
 */
 router.post("/application-status", protectCompany, ChangeJobApplicationStatus);
+router.post("/change-status", protectCompany, ChangeJobApplicationStatus); // Client alias
 
 /*
 =========================================================
@@ -86,5 +89,6 @@ router.post("/application-status", protectCompany, ChangeJobApplicationStatus);
 =========================================================
 */
 router.post("/job-visibility", protectCompany, changeVisiblity);
+router.post("/change-visibility", protectCompany, changeVisiblity); // Client alias
 
 export default router;

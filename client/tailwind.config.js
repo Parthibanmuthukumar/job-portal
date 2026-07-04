@@ -7,15 +7,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#004AAD", // Primary color
-        secondary: "#FFCA28", // Secondary color
-        background: "#F7F7F7", // Background color
-        textBgLight: "#ADD5FF", // Light background for text
-        textBgSoft: "#FFEBC1", // Soft background for text
+        primary: "#0a66c2", // LinkedIn Blue
+        secondary: "#f8fafc", // Light Slate Background
+        background: "#f8fafc",
+        panel: "#ffffff", // White cards
+        borderDark: "#e2e8f0", // Light border
+        textGold: "#0a66c2",
+        gold: "#0a66c2",
+        goldBright: "#004182",
+        goldDim: "rgba(10, 102, 194, 0.08)"
       },
       fontFamily: {
-        primary: ["Syne", "serif"], // Add "Roboto" as your primary font
-        secondary: ["Outfit", "serif"],   // Add "Lobster" as a secondary font
+        primary: ["Outfit", "sans-serif"],
+        secondary: ["Inter", "sans-serif"],
       },
     },
   },
